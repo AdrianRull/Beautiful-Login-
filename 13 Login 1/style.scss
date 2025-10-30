@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+body{
+    overflow: hidden;
+
+}
+section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; //para que se adapte a la pantalla segun su altura
+    background: linear-gradient(to bottom, #1379ff, #dff1ff);
+    background-size: cover; //para que se adapte a nuestra pantalla, tanto imagenes o ventanas
+    background-position: center;
+    .color{
+        position: absolute;//si el padre no tiene padre se posiciona al vìewport
+        filter: blur(150px);
+        &:nth-child(1){//escribimos apostrofe para no repetir ".color"
+            top: -350px;
+            background: #e655e4;
+            width: 600px;
+            height: 600px;
+        }
+        &:nth-child(2){
+            bottom: -150px;
+            left: 100px;
+            background: #f2ff8e;
+            width: 500px;
+            height: 500px;
+        }
+        &:nth-child(3){
+            bottom: 100px;
+            right: 150px;
+            background: #8efff0;
+            width: 300px;
+            height: 300px;
+        }
+    }
+    .box{
+        
+        .cuadrado{
+            content: "";
+            position: absolute;//como su padre no tiene position, se toma la del padre generico el body, como su padre
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-right: 1px solid  rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid  rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            background: rgba(228, 8, 209, 0.1);
+            animation: animate 10s linear infinite;
+            animation-delay: calc(-1s*var(--i));
+            &:nth-child(1){
+                top: -10px;//puedo modificar posicion gracias a position absolute
+                left: -30px;
+                width: 80px;
+                height: 80px;
+            }
+            &:nth-child(2){
+                top: 150px;
+                right: 20px;
+                width: 80px;
+                height: 80px;
+                z-index: 2;
+            }
+            &:nth-child(3){
+                top: 90px;
+                left: -95px;
+                width: 120px;
+                height: 120px;
+                z-index: 2;
+            }
+            &:nth-child(4){
+                bottom: -80px;
+                left: 100px;
+                width: 50px;
+                height: 50px;
+            }
+            &:nth-child(5){
+                top: -80px;
+                left: 140px;
+                width: 60px;
+                height: 60px;
+                z-index: 2;
+            }
+        }
+        .container{
+            position: relative;
+            width: 400px;
+            min-height: 400px; //altura minima que invada la pantalla para que sea responsive
+            background: rgba(123, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(123, 255, 0, 0.1);
+            .form {
+                position: relative; //tambien sera padre
+                width: 100%;
+                height: 100%;
+                padding: 40px;
+                box-sizing: border-box; //que adapten los tamaños reales sin ocupar espacios internos que existan
+                h2{
+                    position: relative;//si el padre tambien es relative solo sirve para top, left, etc. (sin sacarlo del flujo) o hacerlo padre mas tarde
+                    margin: 0;
+                    padding: 0;
+                    color: #dff1ff;
+                    font-size: 24px;
+                    font-weight: 600;
+                    letter-spacing: 1px;
+                    margin-bottom: 40px;
+                    &:before { //pequeño decorador , el & es "lo mismo de arriba"
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        bottom: -10px;
+                        width: 80px;
+                        height: 4px;
+                        background: #dff1ff;
+                        border-radius: 3px;
+                    }
+                }
+                .inputbox{
+                    width: 100%;
+                    margin-top: 20px;
+                    input{
+                        width: 100%;
+                        background: transparent;
+                        border: none;
+                        padding: 10px 20px;
+                        background: rgba(255, 255, 255, 0.3);
+                        border-top: 1px solid rgba(255, 255, 255, 0.5);
+                        border-left: 1px solid rgba(255, 255, 255, 0.5);
+                        border-radius: 35px;
+                        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+                        outline: none;
+                        font-size: 16px;
+                        letter-spacing: 1px;
+                        color: rgb(110, 98, 108);
+                        font-weight: 600;
+                        &::placeholder {
+                            color: #fff;
+                        }
+                    }
+                    input[type="submit"]{
+                            background: #fff;
+                            color: #666;
+                            border: none;
+                            font-weight: 600;
+                            max-width: 100px;
+                            cursor: pointer;
+                            margin-bottom: 20px;
+                            }
+                }
+                .olvidar{
+                    margin-top: 5px;
+                    color: #fff;
+                    padding: 2px;
+                    a{
+                        color: #fff;
+                        font-weight: 600;
+                    }
+                }
+            }
+        }
+        position: relative //posicion de box
+    }
+}
+@keyframes animate{
+    0%, 100%{ //empieza en 0, 100% que llegue arriba
+        transform: translateY(-40px);
+    }
+    50%{ //cuando si esta a la mitad baja, al llegar a 50% 
+        transform: translateY(40px);
+    }
+}
